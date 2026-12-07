@@ -279,7 +279,12 @@ class PostCreator:
                 temperature=0.5,
             )
 
-            excerpt = response.choices[0].message.content.strip()
+            choice = response.choices[0]
+            if not choice.message.content:
+                print(f"⚠️  Пустой ответ модели: finish_reason={choice.finish_reason}, "
+                      f"refusal={getattr(choice.message, 'refusal', None)}")
+                return None
+            excerpt = choice.message.content.strip()
 
             if len(excerpt) > 1000:
                 excerpt = excerpt[:997] + "..."
